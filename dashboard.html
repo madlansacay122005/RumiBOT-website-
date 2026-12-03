@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f3f7f3">
+  <title>Dashboard — RumiBOT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-body">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand sidebar-brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 32 32"><path d="M16 3.5c-1.6 3.7-5.3 5.2-5.3 10.1a5.3 5.3 0 0 0 10.6 0C21.3 8.7 17.6 7.2 16 3.5Z"/><path d="M8.2 17.3c-3.1 1.2-4.7 3.3-4.7 5.7a4.5 4.5 0 0 0 8.1 2.7M23.8 17.3c3.1 1.2 4.7 3.3 4.7 5.7a4.5 4.5 0 0 1-8.1 2.7"/></svg></span><span>Rumi<span class="brand-light">BOT</span></span></a>
+      <span class="sidebar-label">WORKSPACE</span>
+      <nav class="side-nav" aria-label="Workspace navigation">
+        <a class="side-link active" href="dashboard.html" aria-current="page"><span class="nav-icon">◫</span>Overview</a>
+        <a class="side-link" href="identify.html"><span class="nav-icon">⌕</span>Identify material</a>
+        <a class="side-link" href="inventory.html"><span class="nav-icon">▤</span>My inventory</a>
+      </nav>
+      <span class="sidebar-label side-label-lower">DISCOVER</span>
+      <nav class="side-nav" aria-label="More navigation"><a class="side-link" href="about.html"><span class="nav-icon">✳</span>About RumiBOT</a></nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-note"><span class="note-spark">✳</span><b>Little things add up.</b><p>Every item reused is one less item wasted.</p><a href="about.html">Our purpose <span>→</span></a></div>
+      <a href="about.html" class="profile-link"><span class="profile-avatar">R</span><span><b>Reuse explorer</b><small>Student account</small></span><span class="profile-dots">···</span></a>
+    </aside>
+    <div class="sidebar-overlay" data-sidebar-close></div>
+    <main class="app-main">
+      <header class="topbar"><button class="menu-toggle app-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><span></span><span></span></button><div class="breadcrumb">Workspace <span>/</span> <b>Overview</b></div><div class="topbar-actions"><span class="today-label" data-today></span><a class="topbar-help" href="about.html" aria-label="About RumiBOT">?</a><span class="top-avatar">R</span></div></header>
+      <div class="page-content">
+        <section class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR REUSE SPACE</div><h1>Good morning, <em>Reuse explorer.</em></h1><p>Here’s what your little acts of reuse are adding up to.</p></div><a href="identify.html" class="button button-primary"><span class="button-plus">＋</span> Identify a material</a></section>
+        <section class="stat-grid" aria-label="Inventory summary">
+          <article class="stat-card glass-card"><div class="stat-top"><span>Total identified</span><span class="stat-icon">◫</span></div><strong data-stat-total>0</strong><small>Materials in your inventory</small><div class="stat-bottom"><span class="stat-trend">↗</span> Your collection, growing</div></article>
+          <article class="stat-card glass-card stat-highlight"><div class="stat-top"><span>Ready to reuse</span><span class="stat-icon">↻</span></div><strong data-stat-reusable>0</strong><small>Ready for a new purpose</small><div class="stat-bottom"><span class="status-dot green"></span> Small wins matter</div></article>
+          <article class="stat-card glass-card"><div class="stat-top"><span>Needs a little care</span><span class="stat-icon">✳</span></div><strong data-stat-review>0</strong><small>Could use cleaning or repair</small><div class="stat-bottom"><span class="status-dot amber"></span> A little care goes far</div></article>
+        </section>
+        <section class="dashboard-grid">
+          <article class="panel glass-card recent-panel"><div class="panel-heading"><div><span class="panel-kicker">YOUR COLLECTION</span><h2>Recently identified</h2></div><a class="text-link small-link" href="inventory.html">View all <span>→</span></a></div><div class="recent-list" data-recent-list></div><div class="empty-state compact-empty" data-recent-empty hidden><span>✳</span><b>Your first find starts here</b><p>Identify something you’d like to reuse.</p><a href="identify.html" class="text-link">Identify a material →</a></div></article>
+          <article class="panel glass-card activity-panel"><div class="panel-heading"><div><span class="panel-kicker">A LITTLE PROGRESS</span><h2>Recent activity</h2></div><span class="activity-mark">↻</span></div><div class="activity-list" data-activity-list></div><div class="empty-state compact-empty" data-activity-empty hidden><span>☼</span><b>It’s a fresh start</b><p>Your activity will show up here.</p></div></article>
+        </section>
+        <section class="dashboard-bottom">
+          <article class="tip-card"><div class="tip-decoration">✳</div><div class="tip-copy"><span class="panel-kicker">A SMALL IDEA FOR TODAY</span><h2>Give that paper one more page.</h2><p>Keep single-sided sheets in a tray for quick notes, sketches, or working out a tricky problem.</p><a href="identify.html">Find more reuse ideas <span>→</span></a></div><div class="tip-paper" aria-hidden="true"><span>one more<br>page</span><i>↗</i></div></article>
+          <article class="mini-cta glass-card"><div class="mini-cta-icon">⌕</div><div><h3>Found something?</h3><p>Let’s find out what it could become.</p></div><a class="round-arrow" href="identify.html" aria-label="Identify a material">→</a></article>
+        </section>
+        <footer class="app-footer"><span>Identify. Reuse. Reduce.</span><span>Made with a little green thinking <b>✳</b></span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script src="js/app.js" defer></script><script src="js/dashboard.js" defer></script>
+</body>
+</html>

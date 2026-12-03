@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f3f7f3">
+  <title>My inventory — RumiBOT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-body">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand sidebar-brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 32 32"><path d="M16 3.5c-1.6 3.7-5.3 5.2-5.3 10.1a5.3 5.3 0 0 0 10.6 0C21.3 8.7 17.6 7.2 16 3.5Z"/><path d="M8.2 17.3c-3.1 1.2-4.7 3.3-4.7 5.7a4.5 4.5 0 0 0 8.1 2.7M23.8 17.3c3.1 1.2 4.7 3.3 4.7 5.7a4.5 4.5 0 0 1-8.1 2.7"/></svg></span><span>Rumi<span class="brand-light">BOT</span></span></a>
+      <span class="sidebar-label">WORKSPACE</span><nav class="side-nav" aria-label="Workspace navigation"><a class="side-link" href="dashboard.html"><span class="nav-icon">◫</span>Overview</a><a class="side-link" href="identify.html"><span class="nav-icon">⌕</span>Identify material</a><a class="side-link active" href="inventory.html" aria-current="page"><span class="nav-icon">▤</span>My inventory</a></nav>
+      <span class="sidebar-label side-label-lower">DISCOVER</span><nav class="side-nav" aria-label="More navigation"><a class="side-link" href="about.html"><span class="nav-icon">✳</span>About RumiBOT</a></nav><div class="sidebar-spacer"></div>
+      <div class="sidebar-note"><span class="note-spark">✳</span><b>Little things add up.</b><p>Every item reused is one less item wasted.</p><a href="about.html">Our purpose <span>→</span></a></div><a href="about.html" class="profile-link"><span class="profile-avatar">R</span><span><b>Reuse explorer</b><small>Student account</small></span><span class="profile-dots">···</span></a>
+    </aside>
+    <div class="sidebar-overlay" data-sidebar-close></div>
+    <main class="app-main">
+      <header class="topbar"><button class="menu-toggle app-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><span></span><span></span></button><div class="breadcrumb">Workspace <span>/</span> <b>My inventory</b></div><div class="topbar-actions"><span class="today-label" data-today></span><a class="topbar-help" href="about.html" aria-label="About RumiBOT">?</a><span class="top-avatar">R</span></div></header>
+      <div class="page-content inventory-page">
+        <section class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR SECOND-LIFE SHELF</div><h1>A place for <em>good finds.</em></h1><p>Keep track of useful materials and the next things they could become.</p></div><a href="identify.html" class="button button-primary"><span class="button-plus">＋</span> Identify a material</a></section>
+        <section class="inventory-summary"><div class="inventory-count"><strong data-inventory-total>0</strong><span>items in your collection</span></div><div class="inventory-summary-divider"></div><div class="inventory-count"><strong data-inventory-ready>0</strong><span>ready for a new purpose</span></div><div class="inventory-summary-flower">✳</div></section>
+        <section class="panel glass-card inventory-panel">
+          <div class="inventory-toolbar"><div><span class="panel-kicker">YOUR MATERIALS</span><h2>Inventory <span class="count-pill" data-filtered-count>0</span></h2></div><div class="inventory-controls"><label class="search-box"><span>⌕</span><input type="search" placeholder="Search materials…" aria-label="Search materials" data-search></label><select aria-label="Filter by category" data-category-filter><option value="">All categories</option><option>Paper</option><option>Cardboard</option><option>Plastic</option><option>Notebooks</option><option>School Supplies</option><option>Other</option></select><select aria-label="Filter by reusability status" data-status-filter><option value="">All statuses</option><option>Reusable</option><option>Needs Improvement</option><option>Not Reusable</option></select></div></div>
+          <div class="inventory-list" data-inventory-list></div>
+          <div class="empty-state inventory-empty" data-inventory-empty hidden><span>▤</span><h3 data-empty-title>Your shelf is waiting.</h3><p data-empty-description>Save a material after identifying it, and it’ll feel right at home here.</p><a class="button button-primary" href="identify.html">Identify your first material <span>→</span></a></div>
+        </section>
+        <footer class="app-footer"><span>Identify. Reuse. Reduce.</span><span>Made with a little green thinking <b>✳</b></span></footer>
+      </div>
+    </main>
+  </div>
+  <dialog class="edit-dialog" data-edit-dialog aria-labelledby="edit-title">
+    <form class="dialog-card" data-edit-form novalidate>
+      <div class="dialog-heading"><div><span class="panel-kicker">MATERIAL DETAILS</span><h2 id="edit-title" data-dialog-title>Edit material</h2></div><button class="icon-button" type="button" aria-label="Close dialog" data-dialog-close>×</button></div>
+      <input type="hidden" name="id">
+      <label class="field-label" for="edit-name">Material name</label><input id="edit-name" name="name" type="text" maxlength="100" required>
+      <div class="form-row"><div class="field-group"><label class="field-label" for="edit-category">Category</label><select id="edit-category" name="category" required><option>Paper</option><option>Cardboard</option><option>Plastic</option><option>Notebooks</option><option>School Supplies</option><option>Other</option></select></div><div class="field-group"><label class="field-label" for="edit-quantity">Quantity</label><input id="edit-quantity" name="quantity" type="number" min="1" max="9999" required></div></div>
+      <div class="form-row"><div class="field-group"><label class="field-label" for="edit-condition">Condition</label><input id="edit-condition" name="condition" type="text" maxlength="80" required></div><div class="field-group"><label class="field-label" for="edit-status">Reusability status</label><select id="edit-status" name="status" required><option>Reusable</option><option>Needs Improvement</option><option>Not Reusable</option></select></div></div>
+      <label class="field-label" for="edit-suggestion">Suggested reuse</label><input id="edit-suggestion" name="suggestion" type="text" maxlength="180" required>
+      <div class="form-error" data-edit-error role="alert" hidden></div><div class="dialog-actions"><button class="button button-outline" type="button" data-dialog-cancel>Cancel</button><button class="button button-primary" type="submit">Save changes <span>→</span></button></div>
+    </form>
+  </dialog>
+  <dialog class="detail-dialog" data-detail-dialog aria-labelledby="detail-title"><div class="dialog-card"><div class="dialog-heading"><div><span class="panel-kicker">YOUR SAVED MATERIAL</span><h2 id="detail-title" data-detail-name></h2></div><button class="icon-button" type="button" aria-label="Close dialog" data-detail-close>×</button></div><div data-detail-content></div><div class="dialog-actions"><button class="button button-outline" type="button" data-detail-close>Close</button><button class="button button-primary" type="button" data-detail-edit>Edit material →</button></div></div></dialog>
+  <div class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script src="js/app.js" defer></script><script src="js/inventory.js" defer></script>
+</body>
+</html>
